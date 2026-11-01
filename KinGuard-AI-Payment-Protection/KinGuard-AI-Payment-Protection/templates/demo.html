@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KinGuard | Live simulation</title>
+<link rel="icon" href="data:image/png;base64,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">
+<style>:root{--navy:#0B1F3A;--blue:#1F4E9C;--coral:#FF7A59;--cd:#C9482A;--cloud:#F6F9FC;--slate:#33415C;--green:#2BB673;--amber:#FFB020;--red:#E5484D;--line:#D5DEEA;--surface:#fff;--head:#0B1F3A;--muted:#5A6882;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--cloud:#07152A;--slate:#D5DEEA;--surface:#0F2542;--head:#fff;--muted:#9FB0C8;--line:#24406A;color-scheme:dark}}
+:root[data-theme=dark]{--cloud:#07152A;--slate:#D5DEEA;--surface:#0F2542;--head:#fff;--muted:#9FB0C8;--line:#24406A;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button,:root:not([data-theme=light]) .link{color:#9CC0FF;border-color:#5C8FE0}:root:not([data-theme=light]) .chips button:hover{background:#1F4E9C;color:#fff}}
+:root[data-theme=dark] .chips button,:root[data-theme=dark] .link{color:#9CC0FF;border-color:#5C8FE0}
+.cool{color:#33415C}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cloud);color:var(--slate);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--navy);color:#fff;padding:12px 20px}
+.top b{font-size:1.5rem}.top b span{color:var(--coral)}.top small{display:block;color:#C5D2E6}
+.sim{margin:0 0 0 auto;font-size:.8rem;background:#16335c;border:1px solid var(--blue);border-radius:999px;padding:4px 12px}
+main{max-width:1040px;margin:0 auto;padding:24px 20px 40px}
+h1{margin:0 0 8px;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.2;color:var(--head);max-width:720px}
+h2{margin:0 0 10px;font-size:1.15rem;color:var(--head)}
+.lead{margin:0 0 16px;max-width:640px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chips button{font:inherit;font-size:.92rem;padding:8px 14px;border:1.5px solid var(--blue);background:var(--surface);color:var(--blue);border-radius:999px;cursor:pointer}
+.chips button:hover{background:var(--blue);color:#fff}
+.layout{display:grid;gap:18px}@media(min-width:880px){.layout{grid-template-columns:.9fr 1.1fr;align-items:start}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.layout>.card{margin:0}
+label{display:block;font-weight:600;margin:12px 0 5px}
+textarea,input:not([type=checkbox]){width:100%;padding:11px 13px;font:inherit;color:var(--slate);border:1.5px solid #B9C6D8;border-radius:10px;background:var(--surface)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;font:inherit;font-weight:700;color:#fff;background:var(--cd);border:0;border-radius:10px;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ok{background:#1B7F4F}.btn.no{background:#B3262B}.btn.paypal{background:var(--blue)}
+.row{display:flex;gap:10px}.row .btn{margin-top:10px}
+.link{background:none;border:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer;margin-left:8px}
+.small{font-size:.9rem;color:var(--muted);margin:6px 0}
+.saved{margin:14px 0 0;font-size:.95rem}.saved strong{color:#1B7F4F}
+.meter{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .5s,background .3s}
+#hits{padding-left:0;list-style:none;margin:10px 0 0}
+#hits li{padding:8px 10px;margin-bottom:6px;border-left:6px solid var(--amber);background:var(--cloud);border-radius:8px;animation:in .3s}
+#hits strong{color:var(--head)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.verdict{border-left:10px solid var(--line)}
+.verdict[data-l=low]{border-left-color:var(--green)}.verdict[data-l=caution]{border-left-color:var(--amber)}.verdict[data-l=high]{border-left-color:var(--red)}
+.verdict p{margin:0}
+.cool{background:#FFF4E0;border:1px solid var(--amber);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.phone{max-width:340px;border:2px solid var(--blue);border-radius:22px;padding:14px;background:var(--cloud)}
+.phone p{margin:4px 0}
+.inl{display:flex;gap:10px;font-weight:400}.inl input{width:20px;height:20px;margin-top:4px}
+.foot{font-size:.85rem;color:var(--muted);margin-top:20px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="" width="40" height="40">
+  <div><b>Kin<span>Guard</span></b><small>Pause. Protect. Together.</small></div>
+  <p class="sim">Simulation: no real money, messages or accounts</p>
+</header>
+<main>
+  <h1>Watch KinGuard stop a scam before the money leaves.</h1>
+  <p class="lead">Pick a scenario or paste your own message. You play the person paying, then your trusted contact.</p>
+  <div class="chips" id="chips" role="group" aria-label="Example scenarios"></div>
+  <div class="layout">
+    <form class="card" id="form">
+      <label for="msg">Message or payment request</label>
+      <textarea id="msg" rows="6" maxlength="600" required></textarea>
+      <label for="amt">Amount in USD</label>
+      <input id="amt" type="number" min="0" step="1" value="0">
+      <label for="kin">Trusted person</label>
+      <input id="kin" value="Maya" maxlength="30">
+      <button class="btn" id="go" type="submit">Check before I pay</button>
+      <p class="saved">Money protected in this demo: <strong id="saved">$0</strong></p>
+    </form>
+    <div class="stage" aria-live="polite">
+      <section class="card" id="scan" hidden>
+        <h2>1. AI Shield is reading the request</h2>
+        <div class="meter"><i id="bar"></i></div>
+        <p id="score" class="small"></p>
+        <ul id="hits"></ul>
+      </section>
+      <section class="card verdict" id="verdict" hidden>
+        <h2 id="vt"></h2><p id="vn"></p>
+      </section>
+      <section class="card" id="family" hidden>
+        <h2>2. Family Circle</h2>
+        <p class="cool">Cooling-off: <strong id="clock">10:00</strong> <button type="button" class="link" id="skip">Skip the wait (demo)</button></p>
+        <div class="phone"><p class="small" id="ptitle"></p><p id="pbody"></p>
+          <div class="row"><button type="button" class="btn ok" id="approve">Approve</button><button type="button" class="btn no" id="block">Block</button></div>
+        </div>
+        <p id="fmsg" class="small"></p>
+      </section>
+      <section class="card" id="confirm" hidden>
+        <h2>2. Take a moment</h2>
+        <label class="inl"><input type="checkbox" id="sure"> I have confirmed who is asking, on a number I already trust.</label>
+      </section>
+      <section class="card" id="pay" hidden>
+        <h2>3. PayPal Sandbox checkout (simulated)</h2>
+        <button type="button" class="btn paypal" id="paybtn" disabled></button>
+        <p id="pmsg" class="small"></p>
+      </section>
+    </div>
+  </div>
+  <p class="foot">Prototype only. Scores can be wrong and never guarantee safety. The full build creates and captures real Sandbox orders on the server (<code>/api/create-order</code>, <code>/api/capture-order</code>).</p>
+</main>
+<script>/* KinGuard live simulation. Client-side only: the rules mirror services/risk_analyzer.py,
+   while the family alert and PayPal checkout are simulated (no network calls). */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const RULES = [
+    ["Urgency pressure", "Scammers rush you so you can’t think or ask anyone.", /\b(urgent(ly)?|immediately|right now|act now|asap|last chance|within \d+ ?(minutes?|hours?))\b/i, 25],
+    ["Threat or fear", "Real banks don’t threaten arrest or closure over chat.", /\b(arrest(ed)?|police|legal action|account (will be )?(closed|suspended|blocked|frozen)|penalty|warrant)\b/i, 25],
+    ["Refund or overpayment trick", "“Send the difference back” is a classic way to steal real money.", /\b(refund|overpaid|overpayment|send back the difference|sent too much)\b/i, 20],
+    ["Fee or prize first", "Genuine prizes and loans never ask for a fee first.", /\b(processing fee|release fee|you have won|you won|prize|lottery|claim your)\b/i, 25],
+    ["Possible impersonation", "Verify relatives and banks on a number you already trust.", /\b(it['’]?s me|i am your (son|daughter|grandson|granddaughter)|new number|bank officer|customer care|tech support)\b/i, 20],
+    ["QR code instruction", "QR codes only send money out. Scanning never receives it.", /\b(scan (this|the|my) qr|qr code|scan to receive)\b/i, 15],
+    ["Request for secrecy", "Scammers want silence so nobody can warn you.", /\b(don['’]?t tell|do not tell|keep (this|it) (a )?secret|between us|tell no one)\b/i, 20],
+    ["Hard-to-trace payment", "Gift cards, crypto and wires are hard to reverse.", /\b(gift ?cards?|crypto(currency)?|bitcoin|wire transfer|western union)\b/i, 25],
+    ["Asks for login, OTP or card details", "No genuine company asks for your password, OTP or PIN.", /\b(otp|one[- ]time (password|code)|password|pin number|cvv|card number)\b/i, 25],
+  ];
+  const SCEN = [
+    ["Grandchild in trouble", "Grandpa it’s me, I’m in trouble and on a new number. Please send $500 right now and don’t tell mom.", 500],
+    ["Refund trick", "We overpaid you $300 by mistake. Please send back the difference immediately with gift cards to get your refund.", 300],
+    ["QR code “refund”", "Scan this QR code to receive your refund. Act now or the offer ends within 2 hours.", 80],
+    ["Lunch money (safe)", "Here’s the $12 for lunch yesterday, thanks again!", 12],
+  ];
+  const META = { low: ["\u2713 Low risk", "#2BB673", "No strong warning signs. A low score never guarantees safety."],
+                 caution: ["! Be careful", "#FFB020", "Confirm who is asking and why before you send money."],
+                 high: ["\u2715 High risk: pause", "#E5484D", "Do not pay yet. Verify on a number you trust and ask your Family Circle."] };
+  let saved = 0, timers = [], run = { amount: 0, cool: true, ok: true };
+
+  function analyze(text, amount) {
+    const hits = [];
+    let score = 0;
+    RULES.forEach(([l, w, re, p]) => { if (re.test(text)) { hits.push([l, w]); score += p; } });
+    if (amount >= 1000) { hits.push(["Large amount", "Bigger payments deserve a second pair of eyes."]); score += 20; }
+    else if (amount >= 500) { hits.push(["Sizeable amount", "Take extra care with payments of this size."]); score += 10; }
+    score = Math.min(score, 100);
+    return { hits, score, level: score >= 55 ? "high" : score >= 25 ? "caution" : "low" };
+  }
+
+  const clear = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; };
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const hide = (...ids) => ids.forEach((i) => ($(i).hidden = true));
+
+  function start(e) {
+    e.preventDefault();
+    clear();
+    hide("verdict", "family", "confirm", "pay");
+    $("pmsg").textContent = ""; $("fmsg").textContent = "";
+    run = { amount: Math.max(0, parseFloat($("amt").value) || 0), cool: true, ok: true };
+    const r = analyze($("msg").value, run.amount);
+    $("scan").hidden = false; $("hits").textContent = ""; $("bar").style.width = "0";
+    $("score").textContent = "Scanning…";
+    r.hits.forEach(([l, w], i) => later(() => {
+      const li = document.createElement("li"), b = document.createElement("strong");
+      b.textContent = l + ": "; li.append(b, document.createTextNode(w)); $("hits").appendChild(li);
+    }, 500 * (i + 1)));
+    later(() => verdict(r), 500 * (r.hits.length + 1) + 200);
+  }
+
+  function verdict(r) {
+    const [title, color, note] = META[r.level];
+    $("bar").style.width = r.score + "%"; $("bar").style.background = color;
+    $("score").textContent = "Risk score " + r.score + " out of 100";
+    if (!r.hits.length) { const li = document.createElement("li"); li.textContent = "No common scam patterns found."; li.style.borderColor = "#2BB673"; $("hits").appendChild(li); }
+    $("verdict").hidden = false; $("verdict").dataset.l = r.level;
+    $("vt").textContent = title; $("vn").textContent = note;
+    if (r.level === "high") family(r);
+    else if (r.level === "caution") { $("confirm").hidden = false; $("sure").checked = false; $("sure").onchange = () => ($("sure").checked ? pay() : ($("pay").hidden = true)); }
+    else pay();
+  }
+
+  function family(r) {
+    const name = $("kin").value.trim() || "Maya";
+    run.cool = false; run.ok = false;
+    $("family").hidden = false; $("approve").disabled = $("block").disabled = false;
+    $("ptitle").textContent = "Notification to " + name + " (simulated)";
+    $("pbody").textContent = "Someone is about to send $" + run.amount + ". KinGuard flagged: " + r.hits.slice(0, 3).map((h) => h[0].toLowerCase()).join(", ") + ". Approve or block?";
+    let left = 600;
+    const tick = () => { $("clock").textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); if (left-- <= 0) { clearInterval(iv); coolDone(); } };
+    const iv = setInterval(tick, 1000); timers.push(iv); tick();
+    $("skip").onclick = () => { clearInterval(iv); $("clock").textContent = "0:00"; coolDone(); };
+    $("approve").onclick = () => { run.ok = true; $("fmsg").textContent = name + " approved the payment."; unlock(); };
+    $("block").onclick = () => {
+      saved += run.amount; $("saved").textContent = "$" + saved;
+      $("approve").disabled = $("block").disabled = true; hide("pay");
+      $("fmsg").textContent = name + " blocked the payment. $" + run.amount + " protected. Scam stopped.";
+    };
+  }
+  const coolDone = () => { run.cool = true; unlock(); };
+  const unlock = () => { if (run.cool && run.ok) pay(); else $("fmsg").textContent += " Waiting for " + (run.ok ? "the cooling-off to finish." : "your trusted person.") ; };
+
+  function pay() {
+    $("pay").hidden = false; $("pmsg").textContent = "";
+    const b = $("paybtn"); b.disabled = false; b.textContent = "Pay $" + run.amount + " with PayPal (simulated)";
+    b.onclick = () => {
+      b.disabled = true; b.textContent = "Creating sandbox order…";
+      later(() => (b.textContent = "Capturing payment…"), 900);
+      later(() => {
+        const id = "SIM-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+        b.textContent = "\u2713 Payment completed";
+        $("pmsg").textContent = "COMPLETED \u00b7 Order " + id + " \u00b7 test money only. Nothing was charged.";
+      }, 1700);
+    };
+  }
+
+  SCEN.forEach(([name, text, amount]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = name;
+    b.onclick = () => { $("msg").value = text; $("amt").value = amount; $("form").requestSubmit(); };
+    $("chips").appendChild(b);
+  });
+  $("msg").value = SCEN[0][1]; $("amt").value = SCEN[0][2];
+  $("form").addEventListener("submit", start);
+})();
+</script>
+</body>
+</html>

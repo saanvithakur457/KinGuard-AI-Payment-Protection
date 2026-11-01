@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KinGuard | Pause. Protect. Together.</title>
+  <meta name="description" content="KinGuard checks payment requests for scam signals and brings a trusted family member in when it matters.">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/kinguard-logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#check">Skip to the scam check</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <img src="{{ url_for('static', filename='images/kinguard-logo.png') }}" alt="" width="44" height="44">
+      <div>
+        <p class="brand">Kin<span>Guard</span></p>
+        <p class="tag">Pause. Protect. Together.</p>
+      </div>
+      <p class="powered">Powered by PayPal Sandbox + AI</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Got a payment request that feels off? Check it before the money leaves.</h1>
+      <p>Paste the message below. KinGuard looks for scam warning signs, explains them in plain words, and helps you ask someone you trust.</p>
+    </section>
+
+    <section class="band" aria-label="Integrations: PayPal and AI">
+      <div class="int"><span class="dot warn" id="dot-paypal" aria-hidden="true">!</span>
+        <div><strong>PayPal Sandbox</strong><span id="txt-paypal">Checking...</span></div></div>
+      <div class="int"><span class="dot warn" id="dot-ai" aria-hidden="true">!</span>
+        <div><strong>AI second opinion (Claude API)</strong><span id="txt-ai">Checking...</span></div></div>
+      <button class="btn secondary" id="selftest-btn" type="button">Run integration self-test</button>
+    </section>
+    <pre class="selftest hidden" id="selftest-out" aria-live="polite"></pre>
+
+    <div class="grid">
+      <!-- 1. AI Shield -->
+      <section id="check" class="card" aria-labelledby="check-h">
+        <h2 id="check-h">1. Check the request</h2>
+        <form id="check-form">
+          <label for="text">Message or payment request</label>
+          <textarea id="text" rows="6" maxlength="2000" required
+            placeholder="Example: URGENT! Your account will be blocked. Pay a $50 processing fee with gift cards and don't tell anyone."></textarea>
+
+          <label for="amount">Amount in USD (optional)</label>
+          <input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="50.00">
+
+          <label class="check"><input type="checkbox" id="save-history"> Save a short history of my checks on this device (no message text is stored)</label>
+          <label class="check hidden" id="ai-consent-row"><input type="checkbox" id="share-ai"> Let the AI helper read this message to explain it better</label>
+
+          <button class="btn primary" type="submit" id="check-btn">Check before I pay</button>
+        </form>
+        <p class="error" id="check-error" role="alert"></p>
+      </section>
+
+      <!-- Result -->
+      <section id="result" class="card result" aria-live="polite" aria-labelledby="result-h" data-level="idle">
+        <h2 id="result-h">Result</h2>
+        <p class="muted" id="result-empty">Your result will appear here.</p>
+
+        <div id="result-body" class="hidden">
+          <p class="badge" id="badge"></p>
+          <p class="score" id="score"></p>
+          <p id="explanation"></p>
+          <ul class="signals" id="signals"></ul>
+          <p class="next"><strong>Safer next step:</strong> <span id="next-step"></span></p>
+          <p class="fine">A score is only a guide. It can be wrong and never guarantees a payment is safe.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. Family Circle -->
+    <section id="family" class="card" aria-labelledby="family-h">
+      <h2 id="family-h">2. Family Circle</h2>
+      <p class="muted">Your trusted people stay on this device. In this prototype, a review request is only saved. No message is actually sent.</p>
+
+      <div class="family-grid">
+        <div>
+          <h3>Ask someone you trust</h3>
+          <label for="contact-select">Trusted person</label>
+          <select id="contact-select"></select>
+          <button class="btn secondary" id="review-btn" type="button">Ask them to review (demo)</button>
+          <p class="ok" id="review-msg" role="status"></p>
+
+          <div id="cooling" class="cooling hidden">
+            <p><strong>Cooling-off:</strong> wait <span id="cool-time">10:00</span> before paying, or hear back from your trusted person.</p>
+            <button class="btn link" id="skip-cool" type="button">Skip the wait (demo only)</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>Add a trusted person</h3>
+          <form id="contact-form">
+            <label for="c-name">Name</label>
+            <input id="c-name" required maxlength="60" placeholder="Maya">
+            <label for="c-rel">Relationship</label>
+            <input id="c-rel" maxlength="40" placeholder="Granddaughter">
+            <label for="c-contact">Phone or email</label>
+            <input id="c-contact" maxlength="80" placeholder="Stored locally only">
+            <button class="btn secondary" type="submit">Add to my Family Circle</button>
+          </form>
+          <ul class="contacts" id="contact-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Checkout -->
+    <section id="checkout" class="card" aria-labelledby="checkout-h">
+      <h2 id="checkout-h">3. Continue to PayPal Sandbox</h2>
+      <p class="muted"><a href="/demo">Watch the simulated live demo</a></p>
+      <p class="muted" id="checkout-note">Run a check first. Sandbox checkout uses test money only.</p>
+      <button class="btn primary hidden" id="verified-btn" type="button">I have verified this request</button>
+      <div id="paypal-buttons"></div>
+      <p class="ok" id="pay-msg" role="status"></p>
+      <p class="error" id="pay-error" role="alert"></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>KinGuard is a hackathon prototype. Rule-based checks are not production fraud detection and have not been security audited. PayPal checkout runs in Sandbox mode only.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

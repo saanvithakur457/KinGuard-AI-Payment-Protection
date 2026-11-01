@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>KinGuard</title>
+  <style>
+body{width:340px;margin:0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;color:#33415C;background:#F6F9FC}
+header{background:#0B1F3A;color:#fff;padding:10px 14px}
+header b{font-size:18px} header b span{color:#FF7A59} header small{display:block;color:#C5D2E6}
+main{padding:12px 14px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+textarea,input{width:100%;box-sizing:border-box;padding:8px;font:inherit;border:1.5px solid #B9C6D8;border-radius:8px}
+button{width:100%;margin-top:12px;padding:10px;font:inherit;font-weight:700;color:#fff;background:#C9482A;border:0;border-radius:8px;cursor:pointer}
+:focus-visible{outline:3px solid #1F4E9C;outline-offset:2px}
+#out{margin-top:12px;padding:10px;background:#fff;border-radius:8px;border-left:8px solid #ccc}
+#out.low{border-color:#2BB673}#out.caution{border-color:#FFB020}#out.high{border-color:#E5484D}
+#badge{font-weight:700;margin:0 0 4px}
+#err{color:#B3262B;font-weight:600}
+</style>
+</head>
+<body>
+  <header><b>Kin<span>Guard</span></b><small>Pause. Protect. Together.</small></header>
+  <main>
+    <label for="text">Paste the message (nothing is read from your pages)</label>
+    <textarea id="text" rows="5" maxlength="2000"></textarea>
+    <label for="amount">Amount in USD (optional)</label>
+    <input id="amount" type="number" min="0" step="0.01">
+    <button id="go">Check before I pay</button>
+    <section id="out" hidden aria-live="polite">
+      <p id="badge"></p>
+      <p id="why"></p>
+      <ul id="list"></ul>
+      <p><strong>Next step:</strong> <span id="next"></span></p>
+    </section>
+    <p id="err" role="alert"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

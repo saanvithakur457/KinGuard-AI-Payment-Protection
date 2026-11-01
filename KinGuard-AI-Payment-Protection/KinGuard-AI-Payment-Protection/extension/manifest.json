@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "KinGuard",
+  "version": "0.1.0",
+  "description": "Paste a payment message and get a plain-language scam check from your local KinGuard server.",
+  "action": {
+    "default_title": "KinGuard",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "http://127.0.0.1:5000/*",
+    "http://localhost:5000/*"
+  ]
+}
